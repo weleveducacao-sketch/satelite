@@ -21,6 +21,8 @@ canvas{max-width:100%;margin-top:10px;border:1px solid #ccc;display:block}
 /* Recebe pelo endereço: uf, ref (AAAA-MM) e tip (projeto-padrão) para o CUB; obra (0 a 5) e q (0 = 1º quartil, 1 = médio, 2 = 3º quartil) para o BDI.
    Marca na imagem o valor escolhido e devolve à ficha que abriu esta janela. */
 (function(){
+/* no programa (app://) os dados vêm do GitHub Pages; no site, da própria pasta */
+var B=location.protocol==="app:"?"https://weleveducacao-sketch.github.io/satelite/":"../";
 var P=new URLSearchParams(location.search),q="?t="+Date.now(),pend=0,fim=[];
 function $(i){return document.getElementById(i)}
 function say(id,t,bad){$(id).textContent=t;$(id).style.color=bad?"var(--bad)":"var(--ok)"}
@@ -37,10 +39,10 @@ function acabou(){if(--pend>0)return;if(window.opener&&fim.length&&fim.every(fun
 var uf=(P.get("uf")||"").toUpperCase(),ref=P.get("ref")||"",tip=P.get("tip")||"";
 if(uf&&ref){
   pend++;say("cub","Buscando o CUB/m² "+uf+" de "+ref+"...");
-  fetch("../cub/"+uf+"/"+ref+".json"+q).then(function(r){if(!r.ok)throw {sem:1};return r.json()}).then(function(j){
+  fetch(B+"cub/"+uf+"/"+ref+".json"+q).then(function(r){if(!r.ok)throw {sem:1};return r.json()}).then(function(j){
     var v=tip?j.valores[tip]:null;
     if(tip&&!(v>0)){say("cub","A tabela do "+j.sinduscon+" de "+j.mes+" não traz o projeto-padrão "+tip+".",true);envia({type:"ficha-cub",erro:"sem_tipologia",uf:uf,ref:ref,tip:tip});acabou();return}
-    return img("../cub/"+uf+"/"+ref+".png").then(function(bm){return marca(bm,tip?j.caixas[tip]:null)}).then(function(b){
+    return img(B+"cub/"+uf+"/"+ref+".png").then(function(bm){return marca(bm,tip?j.caixas[tip]:null)}).then(function(b){
       say("cub","CUB/m² "+(tip||"")+" – "+j.sinduscon+" – "+j.mes+(v?": R$ "+v.toLocaleString("pt-BR",{minimumFractionDigits:2}):""));
       $("cubi").textContent=j.fonte+", "+j.desoneracao+(j.emissao?". Emitida em "+j.emissao:"")+".";
       envia({type:"ficha-cub",uf:uf,ref:ref,tip:tip,val:v,mes:j.mes,sinduscon:j.sinduscon,fonte:j.fonte,desoneracao:j.desoneracao,emissao:j.emissao,valores:j.valores,img:b});acabou();
@@ -53,9 +55,9 @@ if(uf&&ref){
 var ob=P.get("obra"),qq=P.get("q");
 if(ob!=null&&ob!==""&&qq!=null&&qq!==""){
   pend++;ob=+ob;qq=+qq;say("bdi","Buscando a tabela do Acórdão 2622/2013 – TCU...");
-  fetch("../bdi/tabela.json"+q).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+  fetch(B+"bdi/tabela.json"+q).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
     var L=j.linhas[ob];if(!L||!(qq>=0&&qq<=2))throw 0;
-    return img("../bdi/tabela.png").then(function(bm){return marca(bm,L.celulas[qq],L.faixa)}).then(function(b){
+    return img(B+"bdi/tabela.png").then(function(bm){return marca(bm,L.celulas[qq],L.faixa)}).then(function(b){
       var pct=L.vals[qq];
       say("bdi","BDI "+j.quartis[qq].toLowerCase()+" – "+L.obra+": "+pct.toLocaleString("pt-BR",{minimumFractionDigits:2})+"%");
       $("bdii").textContent=j.fonte+".";
