@@ -39,11 +39,27 @@ if pagina is None:
     sys.exit("Página do percentual médio de desconto não encontrada.")
 
 texto = " ".join(pagina.get_text().split())
-m = re.search(r"encerrado em ([a-zç]+ de \d{4}).{0,160}?atingiram (\d+(?:,\d+)?)\s*% considerando todas as transa",
-              texto, re.I)
-if not m:
+# o texto muda de um relatório para outro ("atingiram 9%", "atingiram cerca de 9%"...):
+# pega o mês do "encerrado em" e o primeiro percentual antes de "considerando todas as transações"
+m = re.search(r"encerrado em ([a-zç]+ de \d{4})(.{0,220}?)considerando todas as transa", texto, re.I)
+pct = None
+if m:
+    nums = re.findall(r"(\d+(?:,\d+)?)\s*%", m.group(2))
+    if nums:
+        pct = float(nums[-1].replace(",", "."))
+if pct is None:
     sys.exit("Percentual de todas as transações não encontrado no texto da página.")
-periodo, pct = m.group(1).lower(), float(m.group(2).replace(",", "."))
+periodo = m.group(1).lower()
+# confere com o rótulo do gráfico (linha "todas as transações", último mês), quando houver
+g = re.search(r"TODAS AS TRANSA[ÇC][ÕO]ES \(COM E SEM DESCONTO\)(.*)", texto, re.I)
+if g:
+    mes = {"janeiro": "jan", "fevereiro": "fev", "março": "mar", "abril": "abr", "maio": "mai", "junho": "jun", "julho": "jul",
+           "agosto": "ago", "setembro": "set", "outubro": "out", "novembro": "nov", "dezembro": "dez"}
+    pm = re.match(r"([a-zç]+) de (\d{4})", periodo)
+    rot = (mes.get(pm.group(1), "") + "/" + pm.group(2)[2:]) if pm else ""
+    r2 = re.search(re.escape(rot) + r"\s+(\d+(?:,\d+)?)%", g.group(1)) if rot else None
+    if r2 and abs(float(r2.group(1).replace(",", ".")) - pct) > 0.05:
+        sys.exit(f"Texto ({pct}%) e gráfico ({r2.group(1)}%) não batem; conferir o relatório.")
 
 # página inteira, sem a faixa roxa do rodapé
 r = pagina.rect
