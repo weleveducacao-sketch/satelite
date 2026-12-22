@@ -1,0 +1,216 @@
+{
+ "fonte": "Acórdão nº 2622/2013 – TCU – Plenário, item 9.1 (TC 036.076/2011-2)",
+ "url": "https://portal.tcu.gov.br/data/files/B9/A7/90/68/73D0E410504D80E42A2818A8/036.076-2011-2%20processo%20administrativo%20BDI_0.pdf",
+ "pagina": 110,
+ "quartis": [
+  "1º quartil",
+  "Médio",
+  "3º quartil"
+ ],
+ "linhas": [
+  {
+   "obra": "Construção de edifícios",
+   "vals": [
+    20.34,
+    22.12,
+    25
+   ],
+   "celulas": [
+    [
+     775,
+     1001,
+     895,
+     1044
+    ],
+    [
+     936,
+     1001,
+     1056,
+     1044
+    ],
+    [
+     1103,
+     1001,
+     1223,
+     1044
+    ]
+   ],
+   "faixa": [
+    91,
+    1005,
+    1215,
+    1038
+   ]
+  },
+  {
+   "obra": "Construção de rodovias e ferrovias",
+   "vals": [
+    19.6,
+    20.97,
+    24.23
+   ],
+   "celulas": [
+    [
+     775,
+     1034,
+     895,
+     1077
+    ],
+    [
+     936,
+     1034,
+     1056,
+     1077
+    ],
+    [
+     1103,
+     1034,
+     1223,
+     1077
+    ]
+   ],
+   "faixa": [
+    91,
+    1038,
+    1215,
+    1076
+   ]
+  },
+  {
+   "obra": "Construção de redes de abastecimento de água, coleta de esgoto e construções correlatas",
+   "vals": [
+    20.76,
+    24.18,
+    26.44
+   ],
+   "celulas": [
+    [
+     775,
+     1073,
+     895,
+     1117
+    ],
+    [
+     936,
+     1073,
+     1056,
+     1117
+    ],
+    [
+     1103,
+     1073,
+     1223,
+     1117
+    ]
+   ],
+   "faixa": [
+    91,
+    1076,
+    1215,
+    1184
+   ]
+  },
+  {
+   "obra": "Construção e manutenção de estações e redes de distribuição de energia elétrica",
+   "vals": [
+    24,
+    25.84,
+    27.86
+   ],
+   "celulas": [
+    [
+     775,
+     1181,
+     895,
+     1225
+    ],
+    [
+     936,
+     1181,
+     1056,
+     1225
+    ],
+    [
+     1103,
+     1181,
+     1223,
+     1225
+    ]
+   ],
+   "faixa": [
+    91,
+    1184,
+    1215,
+    1283
+   ]
+  },
+  {
+   "obra": "Obras portuárias, marítimas e fluviais",
+   "vals": [
+    22.8,
+    27.48,
+    30.95
+   ],
+   "celulas": [
+    [
+     775,
+     1281,
+     895,
+     1324
+    ],
+    [
+     936,
+     1281,
+     1056,
+     1324
+    ],
+    [
+     1103,
+     1281,
+     1223,
+     1324
+    ]
+   ],
+   "faixa": [
+    91,
+    1283,
+    1215,
+    1321
+   ]
+  },
+  {
+   "obra": "Itens de mero fornecimento de materiais e equipamentos",
+   "vals": [
+    11.1,
+    14.02,
+    16.8
+   ],
+   "celulas": [
+    [
+     691,
+     1378,
+     816,
+     1421
+    ],
+    [
+     867,
+     1378,
+     992,
+     1421
+    ],
+    [
+     1046,
+     1378,
+     1171,
+     1421
+    ]
+   ],
+   "faixa": [
+    200,
+    1326,
+    1173,
+    1425
+   ]
+  }
+ ]
+}
