@@ -1,0 +1,37 @@
+name: CUB
+on:
+  schedule:
+    - cron: "30 9 * * *"
+  workflow_dispatch:
+    inputs:
+      meses:
+        description: "Quantos meses para trás"
+        default: "3"
+      uf:
+        description: "Estados (vazio = todos), ex.: MT,MG"
+        default: ""
+      forcar:
+        description: "1 = baixar de novo o que já existe"
+        default: "0"
+permissions:
+  contents: write
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pymupdf==1.24.10 requests==2.32.3
+      - run: python cub/atualizar.py
+        env:
+          CUB_MESES: ${{ inputs.meses || '3' }}
+          CUB_UF: ${{ inputs.uf || '' }}
+          CUB_FORCAR: ${{ inputs.forcar || '0' }}
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cub
+          git diff --cached --quiet || (git commit -m "CUB: atualiza tabelas dos Sinduscons" && git pull --rebase && git push)
