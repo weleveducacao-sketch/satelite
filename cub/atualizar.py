@@ -67,7 +67,8 @@ def ler(pdf):
     p = doc[0]
     ws = p.get_text("words")  # x0, y0, x1, y1, texto, bloco, linha, n
     texto = " ".join(p.get_text().split())
-    ref = re.search(r"CUB 2006\)\s*-\s*([A-Za-zçÇ]+)/(\d{4})", texto)
+    ref = re.search(r"CUB 2006\)\s*-\s*([A-Za-zçÇ]+)/(\d{4})", texto) or re.search(
+        r"m[êe]s de\s+([A-Za-zçÇ]+)/(\d{4})", texto)  # alguns Sinduscons (SC) não põem o mês no título
     # seções e cabeçalhos de coluna
     def acha(pal):
         return [w for w in ws if w[4].upper() == pal]
@@ -145,7 +146,15 @@ def main():
         if not tok or not ops:
             print(uf, "sem Sinduscon na CBIC")
             continue
-        sid, nome = ops[0]
+        # o Sinduscon estadual ("Sinduscon-UF"); se houver só um, ele; se só houver regionais (MG), pula
+        est = [o for o in ops if re.sub(r"\s", "", o[1]).upper() == "SINDUSCON-" + uf]
+        if est:
+            sid, nome = est[0]
+        elif len(ops) == 1:
+            sid, nome = ops[0]
+        else:
+            print(uf, "só Sinduscons regionais na CBIC:", [o[1] for o in ops])
+            continue
         os.makedirs(os.path.join(AQUI, uf), exist_ok=True)
         for i, (ano, mes) in enumerate(meses(n)):
             ref = "%04d-%02d" % (ano, mes)
@@ -172,7 +181,7 @@ def main():
             info = {"uf": uf, "sinduscon": nome.strip(), "ref": ref, "mes": "%s/%d" % (MESES[mes - 1].capitalize(), ano),
                     "desoneracao": "sem desoneração da mão de obra", "valores": valores, "caixas": caixas,
                     "emissao": emissao, "fonte": "CBIC – www.cub.org.br (tabela do %s)" % nome.strip(),
-                    "verificado": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%MZ")}
+                    "verificado": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")}
             velho = None
             if os.path.exists(dest + ".json"):
                 velho = json.load(open(dest + ".json", encoding="utf-8"))
